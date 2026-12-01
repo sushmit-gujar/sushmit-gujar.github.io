@@ -60,7 +60,7 @@
     "@type": "ProfilePage",
     "url": "https://sushmit-gujar.github.io/",
     "name": "Sushmit Gujar — Agentic AI Architect",
-    "dateModified": "2026-11-30",
+    "dateModified": "2026-12-01",
     "mainEntity": {
       "@type": "Person",
       "@id": "https://sushmit-gujar.github.io/#person",
@@ -338,6 +338,20 @@
       </a>
 
       <div class="cases projs">
+        <article class="case proj reveal" data-neon="coral" aria-labelledby="pr">
+          <header>
+            <p class="case-tag"><span class="dot d4"></span>Open source · AI security · Secure RAG</p>
+            <h3 id="pr">ragpatrol</h3>
+            <p class="proj-pitch">Find → fix → monitor for RAG knowledge bases. It scans documents before they are indexed for hidden instructions, invisible-Unicode smuggling, prompt injection, zero-click exfiltration links, secrets, PII and coordinated knowledge-poisoning clusters, writes a sanitised corpus with an audit manifest, and keeps watching for tampering.</p>
+          </header>
+          <dl>
+            <div><dt>Demonstrates</dt><dd>An extractor that separates visible from hidden text (CSS tricks, comments, hidden Word runs, metadata) and normalises Unicode before seven rule families mapped to the OWASP LLM and Agentic Top 10 and MITRE ATLAS. A label-free poisoning detector compares each passage's nearest neighbours with its own neighbourhood, tuned on a dev split at ≤1% false positives and then frozen. The fix step strips, redacts, defangs or quarantines and records SHA-256 in/out for every document, an ALCOA+-style audit trail. A SQLite-backed monitor flags new uploads and in-place edits of approved documents, with SARIF, a GitHub Action and an HTML dashboard.</dd></div>
+            <div><dt>Results</dt><dd>On 500 PoisonedRAG-style poison passages hidden among 4,916 clean HotpotQA passages, it caught <strong>87.2%</strong> at a <strong>0.35%</strong> false-positive rate. With the question-prefix shortcut removed it caught only <strong>40.8%</strong>, and both numbers are reported. Zero payloads survived the fix on 400 synthetic attack documents. A held-out set written after the rules were frozen caught <strong>8/10</strong> new hiding tricks but <strong>0/12</strong> new phrasings, which is why visible-text hits are quarantined for human review.</dd></div>
+          </dl>
+          <ul class="stack" aria-label="Stack"><li>Python</li><li>NumPy</li><li>fastembed · bge-small ONNX</li><li>HotpotQA</li><li>SARIF 2.1</li><li>OWASP LLM / Agentic Top 10</li><li>MITRE ATLAS</li><li>pytest · GitHub Actions</li></ul>
+          <p class="proj-links"><a class="btn btn-ghost btn-sm" href="https://github.com/sushmit-gujar/ragpatrol" target="_blank" rel="noopener">GitHub repo <span aria-hidden="true">↗</span></a><a class="btn btn-ghost btn-sm" href="projects/#ragpatrol">Pipeline &amp; results <span aria-hidden="true">→</span></a></p>
+        </article>
+
         <article class="case proj reveal" data-neon="blue" aria-labelledby="pf">
           <header>
             <p class="case-tag"><span class="dot d1"></span>Open source · Data engineering · Kubernetes</p>
@@ -578,7 +592,7 @@
   </main>
 
   <footer class="footer container">
-    <p>© <span id="year">2026</span> Sushmit Prashant Gujar · <span class="muted">Updated <time datetime="2026-11-30">November 2026</time></span></p>
+    <p>© <span id="year">2026</span> Sushmit Prashant Gujar · <span class="muted">Updated <time datetime="2026-12-01">December 2026</time></span></p>
     <a href="#top" class="muted">Back to top ↑</a>
   </footer>
 

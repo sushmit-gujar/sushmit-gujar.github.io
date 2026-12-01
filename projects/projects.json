@@ -16,6 +16,89 @@
   ],
   "projects": [
     {
+      "id": "ragpatrol",
+      "name": "ragpatrol",
+      "category": "security",
+      "color": "coral",
+      "tagline": "Find → fix → monitor for RAG knowledge bases",
+      "pitch": "Scans documents before they are indexed for hidden instructions, invisible-Unicode smuggling, prompt injection, zero-click exfiltration links, secrets, PII and coordinated knowledge-poisoning clusters. It writes a sanitised corpus with a SHA-256 manifest for every change, then keeps watching for new uploads and in-place edits of approved documents. Offline, no API keys.",
+      "highlights": [
+        "Extractor separates visible from hidden text (CSS tricks, comments, docx:vanish, metadata) and normalises NFKC, Unicode tags, zero-width and homoglyphs before 7 rule families mapped to OWASP LLM / Agentic Top 10 and MITRE ATLAS",
+        "Label-free poisoning detector compares each passage's nearest neighbours with its own neighbourhood floor; operating point tuned on a dev split at ≤1% clean FPR, then frozen for test",
+        "Honest evaluation: PoisonedRAG poison with and without the question-prefix shortcut, a hand-written held-out payload set scored once, and real Wikipedia HTML for false positives"
+      ],
+      "stats": [
+        {
+          "value": 87.2,
+          "decimals": 1,
+          "suffix": "%",
+          "label": "PoisonedRAG poison caught · question-prefix construction",
+          "note": "500 poison in 4,916 clean HotpotQA passages · FPR 0.35%"
+        },
+        {
+          "value": 40.8,
+          "decimals": 1,
+          "suffix": "%",
+          "label": "caught once the prefix shortcut is removed",
+          "note": "same frozen operating point · FPR 0.41%"
+        },
+        {
+          "value": 0,
+          "label": "payloads left in the fixed corpus",
+          "note": "400 synthetic attack docs · re-scan verified"
+        },
+        {
+          "value": 8,
+          "suffix": "/10",
+          "label": "held-out hiding tricks caught",
+          "note": "but 0/12 new phrasings: a regex list doesn't generalise"
+        }
+      ],
+      "pipeline": [
+        {
+          "label": "Ingest",
+          "sub": "HTML · MD · TXT · DOCX"
+        },
+        {
+          "label": "Extract",
+          "sub": "visible vs hidden · normalise"
+        },
+        {
+          "label": "Find",
+          "branches": [
+            "Rules RP001–6",
+            "Poison RP007"
+          ]
+        },
+        {
+          "label": "Fix",
+          "sub": "strip · redact · quarantine · manifest"
+        },
+        {
+          "label": "Monitor",
+          "sub": "SQLite baseline · tampered · SARIF"
+        }
+      ],
+      "stack": [
+        "Python",
+        "NumPy",
+        "fastembed (bge-small ONNX)",
+        "HotpotQA",
+        "llama.cpp",
+        "SARIF 2.1",
+        "OWASP LLM / Agentic Top 10",
+        "MITRE ATLAS",
+        "GitHub Actions"
+      ],
+      "links": [
+        {
+          "label": "GitHub repo",
+          "url": "https://github.com/sushmit-gujar/ragpatrol",
+          "primary": true
+        }
+      ]
+    },
+    {
       "id": "floe",
       "name": "floe",
       "category": "data",

@@ -10,6 +10,7 @@
   --violet: #a46bff;
   --lime: #b8ff3c;
   --amber: #ffb020;
+  --coral: #ff4f6d;
   --blue: #3d8bff;
   --c: var(--cyan);
   --f-display: "Orbitron", "Space Grotesk", system-ui, sans-serif;
@@ -24,6 +25,7 @@
 [data-color="violet"] { --c: var(--violet); --c-rgb: 164,107,255; }
 [data-color="amber"] { --c: var(--amber); --c-rgb: 255,176,32; }
 [data-color="blue"] { --c: var(--blue); --c-rgb: 61,139,255; }
+[data-color="coral"] { --c: var(--coral); --c-rgb: 255,79,109; }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
