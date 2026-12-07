@@ -346,3 +346,18 @@ section { position: relative; }
   .flow { grid-template-columns: 1fr; }
   .flow::before { display: block; left: 2.5rem; right: auto; top: 1.5rem; bottom: 1.5rem; width: 2px; height: auto; background: linear-gradient(var(--g1), var(--g2), var(--g3), var(--g4)); }
 }
+
+/* 2026-12-07 refresh: production-signals grid ("how I know it worked") */
+.signals { margin-top: 1.6rem; padding: 1.4rem; border-radius: var(--r-lg); border: 1px solid var(--border); background: var(--surface); position: relative; overflow: hidden; }
+.signals::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 2px; background: linear-gradient(90deg, var(--g1), var(--g2), var(--g3), var(--g4)); opacity: .7; }
+.signals-title { display: flex; flex-direction: column; gap: .35rem; font-size: 1.12rem; margin-bottom: 1rem; }
+.signals-title .mono { font-size: .76rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent-2); font-weight: 500; }
+.signal-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .8rem; }
+.signal { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.05rem; border-radius: var(--r-md); border: 1px solid var(--border); background: var(--surface-2); transition: border-color .25s, box-shadow .25s; }
+.signal:hover { border-color: var(--accent-2); box-shadow: 0 0 18px rgba(103,232,249,.12); }
+.signal-k { font-size: .74rem; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
+.signal p { font-size: .92rem; color: var(--text-2); line-height: 1.55; }
+.signal p strong { color: var(--text); }
+.signal .org { margin-top: auto; font-family: var(--font-mono); font-size: .7rem; color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+@media (max-width: 900px) { .signal-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 560px) { .signal-grid { grid-template-columns: 1fr; } .signals { padding: 1.1rem; } }
