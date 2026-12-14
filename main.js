@@ -32,7 +32,7 @@
   // Sticky nav border
   const nav = document.querySelector('.nav');
   const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 8);
-  onScroll(); window.addEventListener('scroll', onScroll, { passive: true });
+  requestAnimationFrame(onScroll); window.addEventListener('scroll', onScroll, { passive: true });
 
   // Active section highlight
   const sections = [...document.querySelectorAll('main section[id]')];
