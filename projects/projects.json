@@ -348,11 +348,11 @@
       "name": "mcp-warden",
       "category": "security",
       "color": "magenta",
-      "tagline": "Scan, harden and guard MCP servers",
+      "tagline": "Scan, harden and guard MCP servers · v0.3",
       "pitch": "Scans an MCP server's tools before you connect it, writes a least-privilege policy, then sits between any agent and the server to enforce it. A daily monitor re-scans the latest official servers for rug pulls.",
       "highlights": [
         "scan / harden: poisoning, shadowing, code-exec and egress tools, lethal trifecta → default-deny policy + SHA-256 lockfile",
-        "Runtime gateway: argument rules, PII / secret redaction, injection scanning, approvals bound to the exact call",
+        "Runtime gateway: argument rules checked after URL/HTML/Unicode canonicalisation, base64/hex decode layer, 9-language injection rules, redaction, approvals bound to the exact call",
         "SARIF mapped to OWASP LLM / Agentic Top 10 and MITRE ATLAS; hash-chained audit log; red-team, held-out and real-server evals"
       ],
       "stats": [
@@ -362,22 +362,22 @@
           "label": "red-team attacks stopped · own suite"
         },
         {
-          "value": 13,
-          "suffix": "/16",
-          "label": "poisoned tool definitions caught"
+          "value": 24,
+          "suffix": "/27",
+          "label": "fresh held-out attacks stopped",
+          "note": "v0.2 stopped 5/27 · 0/20 benign FPs"
         },
         {
-          "value": 1,
+          "value": 0,
           "suffix": "/60",
           "label": "held-out real-server tools with a FP",
           "note": "Playwright, Context7, GitHub, Puppeteer"
         },
         {
-          "value": 0.69,
-          "decimals": 2,
-          "prefix": "+",
+          "value": 2.3,
+          "decimals": 1,
           "suffix": " ms",
-          "label": "p50 overhead per tool call"
+          "label": "p95 for the full guard path · 4 KB result"
         }
       ],
       "pipeline": [
